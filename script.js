@@ -206,7 +206,11 @@ function bindImage(img, holder) {
       holder.classList.add("no-img");
     }
   };
-  if (first && img.complete && img.naturalWidth === 0) img.onerror();
+  img.onload = () => holder.classList.remove("no-img");
+  if (first) {
+    img.removeAttribute("src");
+    img.src = first;
+  }
 }
 
 function showButton(btn) {
